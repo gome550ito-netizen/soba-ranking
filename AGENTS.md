@@ -1,5 +1,5 @@
 
-# Mogura Tataki - Project Rules
+# soba-ranking - Project Rules
 
 ## 1. プロジェクトの基本方針
 

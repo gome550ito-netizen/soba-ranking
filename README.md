@@ -1,75 +1,55 @@
-# React + TypeScript + Vite
+# ショップランキングアプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ショップとメニューの情報を登録し、点数をもとにランキングを表示するWebアプリです。フロントエンドはReactとTypeScriptで構築し、Viteを開発・ビルドに使用します。
 
-Currently, two official plugins are available:
+## 開発環境
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js
+- npm
+- React
+- TypeScript
+- Vite
 
-## React Compiler
+## ローカルでの起動
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+プロジェクトのルートディレクトリで、依存パッケージをインストールします。
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+開発サーバーを起動します。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm run dev
 ```
+
+ターミナルに表示されたURLをブラウザで開いてください。開発中は、ソースの変更がブラウザに反映されます。
+
+## コマンド
+
+| コマンド | 内容 |
+| --- | --- |
+| `npm run dev` | 開発サーバーを起動 |
+| `npm run build` | TypeScriptの確認と本番用ビルド |
+| `npm run preview` | ビルド結果をローカルでプレビュー |
+| `npm run lint` | ESLintでコードをチェック |
+
+## 現在の実装状況
+
+`src/App.tsx`に、店名と点数を入力してランキングに追加する簡易画面があります。同じ店名がすでに登録されている場合は、入力した点数をその店の点数に加算します。ランキングは点数の高い順に表示されます。
+
+現在のデータはReactのstateにのみ保存されます。ページを再読み込みすると、登録した内容は消えます。ショップとメニューの個別管理や、AWSへの保存はまだ実装されていません。
+
+## MVPの進め方
+
+1. **MVP-1：ショップ登録モーダルと一覧**
+   - 平均点は手入力で扱います。
+   - Cognito認証の実装前は、常にログイン中として扱います。
+   - 永続化を実装するまでは、データは画面表示中のみ保持します。
+2. **MVP-2：メニュー登録モーダルと平均点ランキング**
+3. **MVP-3：Amplify Hostingで公開し、iPhoneで確認**
+4. **MVP-4：LambdaとDynamoDBによる永続化**
+5. **MVP-5：Cognito認証と編集・削除**
+
+MVPの仕様は設計書を正とし、各段階で必要な機能を順に実装します。
