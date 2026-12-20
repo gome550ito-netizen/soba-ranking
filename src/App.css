@@ -30,6 +30,53 @@
   font-size: 15px;
 }
 
+.back-button {
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.shop-summary {
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.shop-summary dl,
+.detail-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+}
+
+.shop-summary dl > div,
+.detail-list > div {
+  min-width: 0;
+}
+
+.shop-summary dt,
+.detail-list dt {
+  margin-bottom: 5px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.shop-summary dd,
+.detail-list dd {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
 .ranking-section {
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -262,6 +309,10 @@
   margin-top: 26px;
 }
 
+.detail-list {
+  grid-template-columns: 1fr;
+}
+
 @media (max-width: 600px) {
   .ranking-app {
     width: min(100% - 28px, 1000px);
@@ -283,5 +334,9 @@
 
   .shop-modal {
     padding: 22px 18px;
+  }
+
+  .shop-summary {
+    padding: 18px 14px;
   }
 }
